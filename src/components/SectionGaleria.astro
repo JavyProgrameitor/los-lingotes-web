@@ -59,21 +59,27 @@ const FALLBACK_ALT = "Comparsa Los Lingotes en el Carnaval de Talavera la Real";
 
             return (
               <figure class="min-w-[80%] snap-center sm:min-w-[55%] md:min-w-0">
-                {/* Marco de la fotografía */}
-                <div class="overflow-hidden rounded-xl border border-[#a67544]/50 bg-[#e2c9a9] p-1.5 shadow-lg transition-colors duration-500 dark:border-[#c69b55]/40 dark:bg-[#281217] dark:shadow-xl">
-                  <img
-                    src={img.src}
-                    alt={alt}
-                    class="h-64 w-full rounded-lg object-cover transition-transform duration-500 hover:scale-105"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
+                {/* Fotografía con enlace a su carnaval */}
+                <a
+                  href={img.href}
+                  aria-label={`Ver vídeo e historia: ${alt}`}
+                  class="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-600"
+                >
+                  <div class="overflow-hidden rounded-xl border border-[#a67544]/50 bg-[#e2c9a9] p-1.5 shadow-lg transition-colors duration-500 dark:border-[#c69b55]/40 dark:bg-[#281217] dark:shadow-xl">
+                    <img
+                      src={img.src}
+                      alt={alt}
+                      class="h-64 w-full rounded-lg object-cover transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
 
-                {/* Descripción */}
-                <figcaption class="mt-4 text-center text-xs leading-relaxed text-[#67453b] dark:text-[#d6c0a6]">
-                  {alt}
-                </figcaption>
+                  {/* Descripción también clicable */}
+                  <figcaption class="mt-4 text-center text-xs leading-relaxed text-[#67453b] group-hover:underline dark:text-[#d6c0a6]">
+                    {alt}
+                  </figcaption>
+                </a>
               </figure>
             );
           })

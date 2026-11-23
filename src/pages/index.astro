@@ -10,7 +10,7 @@ import Footer from "../components/Footer.astro";
 // URL principal de la web
 const SITE_URL = "https://loslingotes.es";
 
-// Imagen institucional del aniversario
+// Logotipo institucional del aniversario
 const OG_IMAGE = `${SITE_URL}/og.jpg`;
 
 // Imagen principal del Carnaval 2027
@@ -47,17 +47,14 @@ const webPageJsonLd = JSON.stringify({
   url: `${SITE_URL}/`,
   description:
     "Descubre el Carnaval 2027 de la Comparsa Los Lingotes, inspirado en el Moulin Rouge.",
-
-  // Imagen representativa de la portada
   image: CARNAVAL_IMAGE,
-
   primaryImageOfPage: {
     "@type": "ImageObject",
     url: CARNAVAL_IMAGE,
     contentUrl: CARNAVAL_IMAGE,
     width: 713,
     height: 960,
-    caption: "Moulin Rouge 2027 - Comparsa Los Lingotes",
+    caption: "Molino rojo del Carnaval 2027 de la Comparsa Los Lingotes",
   },
 });
 ---
@@ -68,92 +65,75 @@ const webPageJsonLd = JSON.stringify({
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <!-- Título -->
+    <!-- Título y descripción SEO -->
     <title>Comparsa Los Lingotes | Moulin Rouge 2027</title>
 
-    <!-- Descripción SEO -->
     <meta
       name="description"
       content="Comparsa Los Lingotes de Talavera la Real. Descubre nuestro Carnaval 2027 inspirado en el Moulin Rouge, nuestra galería y nuestra historia."
     />
 
-    <!-- URL canónica -->
     <link rel="canonical" href={`${SITE_URL}/`} />
 
-    <!-- Iconos -->
+    <!-- Iconos institucionales -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
-
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <meta name="theme-color" content="#120609" />
 
-    <!-- Open Graph: imagen institucional -->
+    <!-- Open Graph: imagen del Moulin Rouge 2027 -->
     <meta property="og:type" content="website" />
-
     <meta property="og:site_name" content="Comparsa Los Lingotes" />
-
     <meta
       property="og:title"
       content="Comparsa Los Lingotes | Moulin Rouge 2027"
     />
-
     <meta
       property="og:description"
       content="Los Lingotes presentan su Carnaval 2027 inspirado en el universo del Moulin Rouge y la Belle Époque."
     />
-
     <meta property="og:url" content={`${SITE_URL}/`} />
-
-    <meta property="og:image" content={OG_IMAGE} />
-
-    <meta property="og:image:secure_url" content={OG_IMAGE} />
-
-    <meta property="og:image:type" content="image/jpeg" />
-
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-
+    <meta property="og:image" content={CARNAVAL_IMAGE} />
+    <meta property="og:image:secure_url" content={CARNAVAL_IMAGE} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="713" />
+    <meta property="og:image:height" content="960" />
     <meta
       property="og:image:alt"
-      content="Imagen institucional de la Comparsa Los Lingotes"
+      content="Molino rojo del Moulin Rouge, Carnaval 2027 de Los Lingotes"
     />
-
     <meta property="og:locale" content="es_ES" />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-
     <meta
       name="twitter:title"
       content="Comparsa Los Lingotes | Moulin Rouge 2027"
     />
-
     <meta
       name="twitter:description"
       content="Descubre el Carnaval 2027 de la Comparsa Los Lingotes, inspirado en el Moulin Rouge."
     />
+    <meta name="twitter:image" content={CARNAVAL_IMAGE} />
+    <meta
+      name="twitter:image:alt"
+      content="Molino rojo del Carnaval 2027 de la Comparsa Los Lingotes"
+    />
 
-    <meta name="twitter:image" content={OG_IMAGE} />
-
-    <!-- Datos estructurados de la comparsa -->
+    <!-- Datos estructurados -->
     <script type="application/ld+json" is:inline set:html={jsonLd} />
-
-    <!-- Datos estructurados de la portada -->
     <script type="application/ld+json" is:inline set:html={webPageJsonLd} />
 
     <!-- Verificación Bing -->
     <meta name="msvalidate.01" content="2B7261B181FB3A3472FF5A58A9D5AB6D" />
 
-    <!-- Indexación y vistas previas de imágenes -->
+    <!-- Indexación -->
     <meta name="robots" content="index,follow,max-image-preview:large" />
-
     <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-    <!-- Modo oscuro por defecto en cada carga -->
+    <!-- Modo oscuro por defecto -->
     <script is:inline>
       (() => {
         document.documentElement.classList.add("dark");
@@ -168,7 +148,7 @@ const webPageJsonLd = JSON.stringify({
     <!-- CABECERA -->
     <Header />
 
-    <!-- PORTADA ANIMADA MOULIN ROUGE -->
+    <!-- PORTADA ANIMADA -->
     <Hero />
 
     <!-- PRESENTACIÓN CARNAVAL 2027 -->
@@ -202,9 +182,7 @@ const webPageJsonLd = JSON.stringify({
         <!-- Separador decorativo -->
         <div class="mx-auto my-9 flex max-w-xs items-center gap-5">
           <span class="h-px flex-1 bg-[#a67544]/60 dark:bg-[#c69b55]/60"></span>
-
           <span class="text-3xl text-[#955d31] dark:text-[#d6ad67]"> ✦ </span>
-
           <span class="h-px flex-1 bg-[#a67544]/60 dark:bg-[#c69b55]/60"></span>
         </div>
 
@@ -278,10 +256,10 @@ const webPageJsonLd = JSON.stringify({
     <!-- CUATRO CARTELES MOULIN ROUGE -->
     <CartelesMoulinRouge />
 
-    <!-- GALERÍA DE CARNAVALES ANTERIORES -->
+    <!-- GALERÍA -->
     <SectionGaleria />
 
-    <!-- REDES SOCIALES Y PIE DE PÁGINA -->
+    <!-- FOOTER -->
     <Footer />
   </body>
 </html>

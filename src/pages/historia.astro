@@ -6,7 +6,6 @@ import Palmares from "../components/Palmares.astro";
 import SparkleIcon from "../icons/SparkleIcon.astro";
 import TrophyIcon from "../icons/TrophyIcon.astro";
 import StarIcon from "../icons/StarIcon.astro";
-import MusicCarnaval from "../components/MusicCarnaval.astro";
 
 const SITE_URL = "https://loslingotes.es";
 const OG_IMAGE = `${SITE_URL}/og.jpg`;
@@ -58,7 +57,10 @@ const jsonLd = JSON.stringify({
 
     <!-- Open Graph -->
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="Historia del Carnaval · Comparsa Los Lingotes" />
+    <meta
+      property="og:title"
+      content="Historia del Carnaval · Comparsa Los Lingotes"
+    />
     <meta
       property="og:description"
       content="Conoce la historia y trayectoria de la comparsa Los Lingotes en el carnaval de Talavera la Real."
@@ -77,7 +79,9 @@ const jsonLd = JSON.stringify({
     <script is:inline>
       (() => {
         const stored = localStorage.getItem("theme");
-        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)",
+        ).matches;
         const theme = stored ?? (prefersDark ? "dark" : "light");
         document.documentElement.classList.toggle("dark", theme === "dark");
       })();
@@ -109,8 +113,9 @@ const jsonLd = JSON.stringify({
 
         <p class="mt-6 text-lg text-zinc-700 dark:text-zinc-300">
           La comparsa <strong>Los Lingotes</strong> forma parte del
-          <strong>carnaval de Talavera la Real y Badajoz</strong>, participando activamente en una
-          tradición que combina música, baile, espectáculo y convivencia.
+          <strong>carnaval de Talavera la Real y Badajoz</strong>, participando
+          activamente en una tradición que combina música, baile, espectáculo y
+          convivencia.
         </p>
       </header>
 
@@ -126,10 +131,11 @@ const jsonLd = JSON.stringify({
           Los inicios
         </h2>
         <p class="mt-4 text-zinc-700 dark:text-zinc-300">
-          Desde sus primeros años, la comparsa Los Lingotes nació con el objetivo de aportar una
-          visión creativa y cercana al carnaval de Talavera la Real y Badajoz. A través de la
-          música, el vestuario y la puesta en escena, la comparsa fue ganando identidad propia
-          dentro del carnaval extremeño.
+          Desde sus primeros años, la comparsa Los Lingotes nació con el
+          objetivo de aportar una visión creativa y cercana al carnaval de
+          Talavera la Real y Badajoz. A través de la música, el vestuario y la
+          puesta en escena, la comparsa fue ganando identidad propia dentro del
+          carnaval extremeño.
         </p>
       </section>
 
@@ -146,9 +152,10 @@ const jsonLd = JSON.stringify({
             Evolución y crecimiento
           </h3>
           <p class="mt-3 text-zinc-700 dark:text-zinc-300">
-            Con el paso de los años, Los Lingotes han evolucionado tanto en número de integrantes
-            como en calidad artística. Cada edición del carnaval ha supuesto un nuevo reto creativo,
-            cuidando cada detalle de la actuación.
+            Con el paso de los años, Los Lingotes han evolucionado tanto en
+            número de integrantes como en calidad artística. Cada edición del
+            carnaval ha supuesto un nuevo reto creativo, cuidando cada detalle
+            de la actuación.
           </p>
         </article>
 
@@ -163,9 +170,10 @@ const jsonLd = JSON.stringify({
             El carnaval hoy
           </h3>
           <p class="mt-3 text-zinc-700 dark:text-zinc-300">
-            En la actualidad, la comparsa Los Lingotes continúa participando activamente en el
-            carnaval de Talavera la Real y Badajoz, manteniendo viva la tradición y adaptándose a
-            los nuevos tiempos sin perder su esencia.
+            En la actualidad, la comparsa Los Lingotes continúa participando
+            activamente en el carnaval de Talavera la Real y Badajoz,
+            manteniendo viva la tradición y adaptándose a los nuevos tiempos sin
+            perder su esencia.
           </p>
         </article>
       </section>
@@ -180,8 +188,9 @@ const jsonLd = JSON.stringify({
           <strong>Los Lingotes en Talavera la Real</strong>
         </h2>
         <p>
-          La comparsa Los Lingotes mantiene un fuerte vínculo con el carnaval de Talavera la Real,
-          participando activamente en sus celebraciones y desfiles.
+          La comparsa Los Lingotes mantiene un fuerte vínculo con el carnaval de
+          Talavera la Real, participando activamente en sus celebraciones y
+          desfiles.
         </p>
       </section>
 
@@ -196,16 +205,18 @@ const jsonLd = JSON.stringify({
           <strong>Participación en el Carnaval de Badajoz</strong>
         </h2>
         <p>
-          Además, Los Lingotes han llevado su espectáculo al carnaval de Badajoz, uno de los más
-          importantes de España, reforzando su presencia en Extremadura.
+          Además, Los Lingotes han llevado su espectáculo al carnaval de
+          Badajoz, uno de los más importantes de España, reforzando su presencia
+          en Extremadura.
         </p>
       </section>
       <!-- Cierre -->
       <section class="mt-16 max-w-3xl">
         <p class="text-zinc-700 dark:text-zinc-300">
-          Esta página recoge parte de la historia de una comparsa que forma parte del
-          <strong>carnaval de Extremadura</strong> y que cada año vuelve a salir a la calle con la misma
-          ilusión.
+          Esta página recoge parte de la historia de una comparsa que forma
+          parte del
+          <strong>carnaval de Extremadura</strong> y que cada año vuelve a salir a
+          la calle con la misma ilusión.
         </p>
       </section>
       <Palmares />
@@ -228,8 +239,26 @@ const jsonLd = JSON.stringify({
         </header>
 
         <div class="mt-12 grid gap-16">
+          <!-- 2026 -->
+          <section id="2026" class="scroll mt-24">
+            <h3 class="text-2xl font-semibold">Carnaval 2026</h3>
+
+            <div
+              class="mt-6 aspect-video overflow-hidden rounded-2xl border border-black/10 bg-black shadow-sm dark:border-white/10"
+            >
+              <iframe
+                class="h-full w-full"
+                src="https://www.youtube-nocookie.com/embed/AKmLi9I2vBw"
+                title="Los Lingotes · Carnaval 2026"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+            </div>
+          </section>
+
           <!-- 2025 -->
-          <section>
+          <section id="2025" class="scroll mt-24">
             <h3 class="text-2xl font-semibold">Carnaval 2025</h3>
             <div
               class="mt-6 aspect-video overflow-hidden rounded-2xl border border-black/10 bg-black shadow-sm dark:border-white/10"
@@ -246,7 +275,7 @@ const jsonLd = JSON.stringify({
           </section>
 
           <!-- 2024 -->
-          <section>
+          <section id="2024" class="scroll mt-24">
             <h3 class="text-2xl font-semibold">Carnaval 2024</h3>
             <div
               class="mt-6 aspect-video overflow-hidden rounded-2xl border border-black/10 bg-black shadow-sm dark:border-white/10"
@@ -263,7 +292,7 @@ const jsonLd = JSON.stringify({
           </section>
 
           <!-- 2023 -->
-          <section>
+          <section id="2023" class="scroll mt-24">
             <h3 class="text-2xl font-semibold">Carnaval 2023</h3>
             <div
               class="mt-6 aspect-video overflow-hidden rounded-2xl border border-black/10 bg-black shadow-sm dark:border-white/10"
@@ -279,7 +308,7 @@ const jsonLd = JSON.stringify({
           </section>
 
           <!-- 2022 -->
-          <section>
+          <section id="2022" class="scroll mt-24">
             <h3 class="text-2xl font-semibold">Carnaval 2022</h3>
             <div
               class="mt-6 aspect-video overflow-hidden rounded-2xl border border-black/10 bg-black shadow-sm dark:border-white/10"
@@ -295,7 +324,7 @@ const jsonLd = JSON.stringify({
           </section>
 
           <!-- 2020 -->
-          <section>
+          <section id="2020" class="scroll mt-24">
             <h3 class="text-2xl font-semibold">Carnaval 2020</h3>
             <div
               class="mt-6 aspect-video overflow-hidden rounded-2xl border border-black/10 bg-black shadow-sm dark:border-white/10"
@@ -311,7 +340,7 @@ const jsonLd = JSON.stringify({
           </section>
 
           <!-- 2019 -->
-          <section>
+          <section id="2019" class="scroll mt-24">
             <h3 class="text-2xl font-semibold">Carnaval 2019</h3>
             <div
               class="mt-6 aspect-video overflow-hidden rounded-2xl border border-black/10 bg-black shadow-sm dark:border-white/10"
@@ -326,7 +355,7 @@ const jsonLd = JSON.stringify({
             </div>
           </section>
           <!-- 2018 -->
-          <section>
+          <section id="2018" class="scroll mt-24">
             <h3 class="text-2xl font-semibold">Carnaval 2018</h3>
             <div
               class="mt-6 aspect-video overflow-hidden rounded-2xl border border-black/10 bg-black shadow-sm dark:border-white/10"
@@ -341,7 +370,7 @@ const jsonLd = JSON.stringify({
             </div>
           </section>
           <!-- 2017 -->
-          <section>
+          <section id="2017" class="scroll mt-24">
             <h3 class="text-2xl font-semibold">Carnaval 2017</h3>
             <div
               class="mt-6 aspect-video overflow-hidden rounded-2xl border border-black/10 bg-black shadow-sm dark:border-white/10"
@@ -356,7 +385,7 @@ const jsonLd = JSON.stringify({
             </div>
           </section>
           <!-- 2016 -->
-          <section>
+          <section id="2016" class="scroll mt-24">
             <h3 class="text-2xl font-semibold">Carnaval 2016</h3>
             <div
               class="mt-6 aspect-video overflow-hidden rounded-2xl border border-black/10 bg-black shadow-sm dark:border-white/10"
@@ -373,7 +402,35 @@ const jsonLd = JSON.stringify({
         </div>
       </section>
     </main>
+
     <Footer />
-    <MusicCarnaval />
+
+    <!-- Reproducir automáticamente el vídeo seleccionado desde la galería -->
+    <script is:inline>
+      document.addEventListener("DOMContentLoaded", () => {
+        const year = window.location.hash.substring(1);
+
+        // Solo actuamos cuando el enlace apunta a un año.
+        if (!/^\d{4}$/.test(year)) return;
+
+        const section = document.getElementById(year);
+        if (!section) return;
+
+        const iframe = section.querySelector("iframe");
+        if (!iframe) return;
+
+        const url = new URL(iframe.src);
+
+        // Solo modificamos los reproductores de YouTube.
+        if (url.hostname !== "www.youtube-nocookie.com") return;
+
+        // Reproducción automática sin sonido.
+        url.searchParams.set("autoplay", "1");
+        url.searchParams.set("mute", "1");
+        url.searchParams.set("playsinline", "1");
+
+        iframe.src = url.toString();
+      });
+    </script>
   </body>
 </html>
