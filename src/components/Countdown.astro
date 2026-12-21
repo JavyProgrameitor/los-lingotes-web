@@ -1,0 +1,206 @@
+---
+const fechaCarnaval = "2027-02-05T12:00:00+01:00";
+
+const unidades = [
+  { id: "dias", etiqueta: "Días" },
+  { id: "horas", etiqueta: "Horas" },
+  { id: "minutos", etiqueta: "Minutos" },
+  { id: "segundos", etiqueta: "Segundos" },
+];
+---
+
+<section
+  id="cuenta-atras"
+  class="countdown-section"
+  data-countdown={fechaCarnaval}
+>
+  <div class="countdown-content">
+    <p class="countdown-eyebrow">✦ Moulin Rouge 2027 ✦</p>
+
+    <h2 class="countdown-heading">Que comience el espectáculo</h2>
+
+    <p class="countdown-date">
+      Gran Desfile de Comparsas ·
+      <time datetime={fechaCarnaval}> 5 de febrero de 2027 · 12:00 h </time>
+    </p>
+
+    <div
+      class="countdown-grid"
+      role="timer"
+      aria-live="off"
+      aria-label="Tiempo restante para el Gran Desfile"
+      data-counter
+    >
+      {
+        unidades.map(({ id, etiqueta }) => (
+          <div class="countdown-card">
+            <span class="countdown-number" data-unit={id}>
+              --
+            </span>
+            <span class="countdown-label">{etiqueta}</span>
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="countdown-finished" data-finished hidden>
+      ¡Llegó el gran día! ¡Viva el Carnaval!
+    </p>
+  </div>
+</section>
+
+<script>
+  const section = document.querySelector<HTMLElement>("[data-countdown]");
+
+  if (section) {
+    const target = new Date(section.dataset.countdown ?? "").getTime();
+
+    const counter = section.querySelector<HTMLElement>("[data-counter]");
+
+    const finished = section.querySelector<HTMLElement>("[data-finished]");
+
+    const numbers = section.querySelectorAll<HTMLElement>("[data-unit]");
+
+    let interval: number | undefined;
+
+    function updateCountdown() {
+      const remaining = Math.max(0, Math.ceil((target - Date.now()) / 1000));
+
+      const values = {
+        dias: Math.floor(remaining / 86400),
+        horas: Math.floor((remaining % 86400) / 3600),
+        minutos: Math.floor((remaining % 3600) / 60),
+        segundos: remaining % 60,
+      };
+
+      numbers.forEach((element) => {
+        const unit = element.dataset.unit as keyof typeof values;
+
+        element.textContent = String(values[unit]).padStart(2, "0");
+      });
+
+      if (remaining === 0) {
+        if (counter) counter.hidden = true;
+        if (finished) finished.hidden = false;
+
+        if (interval !== undefined) {
+          window.clearInterval(interval);
+        }
+
+        return false;
+      }
+
+      return true;
+    }
+
+    if (Number.isFinite(target) && updateCountdown()) {
+      interval = window.setInterval(updateCountdown, 1000);
+    }
+  }
+</script>
+
+<style>
+  .countdown-section {
+    position: relative;
+    overflow: hidden;
+    padding: 3.5rem 1rem;
+    text-align: center;
+    background: #f3e5d0;
+    border-block: 1px solid rgba(166, 117, 68, 0.4);
+    color: #722538;
+  }
+
+  :global(.dark) .countdown-section {
+    background:
+      radial-gradient(
+        ellipse at center,
+        rgba(139, 23, 37, 0.25),
+        transparent 70%
+      ),
+      #17090b;
+    color: #f3d69b;
+  }
+
+  .countdown-content {
+    position: relative;
+    max-width: 760px;
+    margin-inline: auto;
+  }
+
+  .countdown-eyebrow {
+    margin-bottom: 1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #955d31;
+  }
+
+  :global(.dark) .countdown-eyebrow {
+    color: #c69b55;
+  }
+
+  .countdown-heading {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 4vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .countdown-date {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+  }
+
+  .countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.35rem, 2vw, 1rem);
+    max-width: 640px;
+    margin: 2rem auto 0;
+  }
+
+  .countdown-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(0.75rem, 3vw, 1.5rem) 0.25rem;
+    border: 1px solid rgba(166, 117, 68, 0.65);
+    background: rgba(166, 117, 68, 0.08);
+    box-shadow: inset 0 0 20px rgba(166, 117, 68, 0.08);
+  }
+
+  :global(.dark) .countdown-card {
+    background: linear-gradient(145deg, #35131b, #1d090e);
+    border-color: #a67544;
+    box-shadow:
+      inset 0 0 20px rgba(198, 155, 85, 0.08),
+      0 8px 20px rgba(0, 0, 0, 0.25);
+  }
+
+  .countdown-number {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 6vw, 3.5rem);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .countdown-label {
+    margin-top: 0.5rem;
+    font-size: clamp(0.55rem, 1.8vw, 0.75rem);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .countdown-finished {
+    margin-top: 2rem;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  [hidden] {
+    display: none;
+  }
+</style>

@@ -2,24 +2,28 @@
 const carteles = [
   {
     imagen: "/moulin1.jpeg",
+    video: "/video/optimizados/VaudevilleDesPlaisirs.mp4",
     titulo: "Vaudeville des Plaisirs",
     subtitulo: "El espectáculo",
     descripcion: "La música, el baile y la magia de las noches parisinas.",
   },
   {
     imagen: "/moulin2.jpeg",
+    video: "/video/optimizados/LaFeeVerte.mp4",
     titulo: "La Fée Verte",
     subtitulo: "La fantasía",
     descripcion: "Un mundo de inspiración, misterio y espíritu bohemio.",
   },
   {
     imagen: "/moulin3.jpeg",
+    video: "/video/optimizados/BelleEpoque.mp4",
     titulo: "Scènes de la Nuit",
     subtitulo: "El arte",
     descripcion: "Las calles de París cobran vida entre luces y artistas.",
   },
   {
     imagen: "/moulin4.jpeg",
+    video: "/video/optimizados/LAmor.mp4",
     titulo: "L'Amour",
     subtitulo: "La pasión",
     descripcion: "Historias de amor y sueños bajo las luces de París.",
@@ -66,9 +70,19 @@ const carteles = [
         Un viaje al París de la Belle Époque, donde la música, el arte y la
         pasión iluminaban las noches de la ciudad.
       </p>
+      <button
+        type="button"
+        id="carteles-toggle"
+        hidden
+        class="mt-6 rounded-full border border-[#a67544]/60
+         px-5 py-2 text-xs transition-colors
+         hover:bg-[#a67544]/10 dark:border-[#c69b55]/60"
+      >
+        Pausar animaciones
+      </button>
     </header>
 
-    <!-- Carteles -->
+    <!--Imagenes y Video de Higgsfield -->
     <div class="grid gap-16 md:grid-cols-2 md:gap-12">
       {
         carteles.map((cartel, index) => (
@@ -77,15 +91,25 @@ const carteles = [
             style={`--delay: ${index % 2 === 0 ? "0ms" : "150ms"}`}
           >
             <div class="cartel-frame">
-              <img
-                src={cartel.imagen}
-                alt={`Cartel ${cartel.titulo} inspirado en el París de 1889`}
-                class="block h-auto w-full"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
+              <div class="cartel-media">
+                <img
+                  src={cartel.imagen}
+                  alt={`Cartel ${cartel.titulo} inspirado en el París de 1889`}
+                  loading="lazy"
+                  decoding="async"
+                />
 
+                <video
+                  class="cartel-video"
+                  data-src={cartel.video}
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  aria-hidden="true"
+                />
+              </div>
+            </div>
             <div class="mt-7 text-center">
               <p class="mb-2 text-xs uppercase tracking-[0.3em] text-[#955d31] dark:text-[#c69b55]">
                 {cartel.subtitulo}
@@ -116,27 +140,167 @@ const carteles = [
 </section>
 
 <script>
-  const elementos = document.querySelectorAll(".cartel-reveal");
+  const section = document.querySelector("#moulin-rouge");
 
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
+  if (section) {
+    const elementos = section.querySelectorAll(".cartel-reveal");
+
+    const videos = section.querySelectorAll<HTMLVideoElement>(".cartel-video");
+
+    const toggle = section.querySelector<HTMLButtonElement>("#carteles-toggle");
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const cercanos = new Set<HTMLVideoElement>();
+    const visibles = new Set<HTMLVideoElement>();
+
+    let pausado = false;
+
+    function actualizarVideos() {
+      const permitido = !pausado && !reducedMotion.matches && !document.hidden;
+
+      videos.forEach((video) => {
+        if (!permitido) {
+          video.pause();
+          video.classList.remove("is-playing");
+          return;
+        }
+
+        // Cargar el vídeo únicamente cuando esté cerca.
+        if (
+          (cercanos.has(video) || visibles.has(video)) &&
+          !video.getAttribute("src") &&
+          video.dataset.src
+        ) {
+          video.preload = "auto";
+          video.src = video.dataset.src;
+          video.load();
+        }
+
+        // Reproducir solamente los carteles visibles.
+        if (visibles.has(video)) {
+          video.muted = true;
+
+          if (video.paused) {
+            video.play().catch(() => {
+              video.classList.remove("is-playing");
+            });
           }
-        });
-      },
-      {
-        threshold: 0.1,
-        rootMargin: "0px 0px -40px 0px",
-      },
-    );
+        } else {
+          video.pause();
+        }
+      });
+    }
 
-    elementos.forEach((cartel) => observer.observe(cartel));
-  } else {
-    elementos.forEach((cartel) => cartel.classList.add("visible"));
+    videos.forEach((video) => {
+      video.addEventListener("playing", () => {
+        video.classList.add("is-playing");
+      });
+
+      video.addEventListener("pause", () => {
+        video.classList.remove("is-playing");
+      });
+
+      video.addEventListener("error", () => {
+        video.classList.remove("is-playing");
+      });
+    });
+
+    if ("IntersectionObserver" in window) {
+      // Animación de aparición original de las tarjetas.
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.1,
+          rootMargin: "0px 0px -40px 0px",
+        },
+      );
+
+      elementos.forEach((elemento) => {
+        revealObserver.observe(elemento);
+      });
+
+      // Precarga antes de llegar al cartel.
+      const preloadObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const video = entry.target as HTMLVideoElement;
+
+            if (entry.isIntersecting) {
+              cercanos.add(video);
+            } else {
+              cercanos.delete(video);
+            }
+          });
+
+          actualizarVideos();
+        },
+        {
+          rootMargin: "180px 0px",
+          threshold: 0,
+        },
+      );
+
+      // Reproducción cuando el cartel entra en pantalla.
+      const playObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const video = entry.target as HTMLVideoElement;
+
+            if (entry.isIntersecting) {
+              visibles.add(video);
+            } else {
+              visibles.delete(video);
+            }
+          });
+
+          actualizarVideos();
+        },
+        {
+          threshold: 0.1,
+        },
+      );
+
+      videos.forEach((video) => {
+        preloadObserver.observe(video);
+        playObserver.observe(video);
+      });
+
+      if (toggle) {
+        toggle.hidden = reducedMotion.matches;
+
+        toggle.addEventListener("click", () => {
+          pausado = !pausado;
+
+          toggle.textContent = pausado
+            ? "Reanudar animaciones"
+            : "Pausar animaciones";
+
+          actualizarVideos();
+        });
+      }
+    } else {
+      elementos.forEach((elemento) => {
+        elemento.classList.add("visible");
+      });
+    }
+
+    reducedMotion.addEventListener("change", () => {
+      if (toggle) {
+        toggle.hidden = reducedMotion.matches;
+      }
+
+      actualizarVideos();
+    });
+
+    document.addEventListener("visibilitychange", actualizarVideos);
   }
 </script>
 
@@ -221,6 +385,49 @@ const carteles = [
 
     .cartel-frame {
       transition: none;
+    }
+  }
+
+  /* Contenedor multimedia */
+  .cartel-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+  }
+
+  .cartel-media img,
+  .cartel-media video {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* Imagen estática visible desde el principio */
+  .cartel-media img {
+    z-index: 1;
+  }
+
+  /* Vídeo oculto mientras se carga */
+  .cartel-video {
+    z-index: 2;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.7s ease;
+  }
+
+  /* Transición cinematográfica */
+  .cartel-video.is-playing {
+    opacity: 1;
+  }
+
+  /* Accesibilidad */
+  @media (prefers-reduced-motion: reduce) {
+    .cartel-video {
+      display: none;
     }
   }
 </style>
