@@ -19,9 +19,9 @@
     "@fontsource/cinzel": "^5.2.8",
     "@fontsource/inter": "^5.2.8",
     "@google/model-viewer": "^4.1.0",
-    "@tailwindcss/vite": "^4.1.18",
-    "astro": "^5.16.5",
-    "tailwindcss": "^4.1.18"
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@vite-pwa/astro": "^2.0.5",
