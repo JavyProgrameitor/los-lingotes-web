@@ -6,6 +6,7 @@ import Palmares from "../components/Palmares.astro";
 import SparkleIcon from "../icons/SparkleIcon.astro";
 import TrophyIcon from "../icons/TrophyIcon.astro";
 import StarIcon from "../icons/StarIcon.astro";
+import PWAHead from "../components/PWAHead.astro";
 
 const SITE_URL = "https://loslingotes.es";
 const OG_IMAGE = `${SITE_URL}/og.jpg`;
@@ -54,6 +55,10 @@ const jsonLd = JSON.stringify({
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta name="theme-color" content="#120609" />
+
+    <PWAHead />
 
     <!-- Open Graph -->
     <meta property="og:type" content="article" />

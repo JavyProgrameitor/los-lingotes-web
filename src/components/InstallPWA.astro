@@ -1,0 +1,230 @@
+---
+
+---
+
+<section
+  id="instalar-app"
+  hidden
+  class="pwa-install mx-auto my-10 max-w-3xl scroll-mt-24 px-4"
+  aria-labelledby="pwa-title"
+>
+  <div
+    class="rounded-2xl border border-[#a67544]/40 bg-[#f5e9d7] px-6 py-10 text-center shadow-lg dark:border-[#c69b55]/30 dark:bg-[#190509] sm:px-12"
+  >
+    <div
+      class="mb-4 tracking-[0.3em] text-[#a67544] dark:text-[#d6ad67]"
+      aria-hidden="true"
+    >
+      ───── ✦ ─────
+    </div>
+
+    <h2
+      id="pwa-title"
+      class="pwa-title mb-4 text-2xl font-bold text-[#722538] dark:text-[#f3d69b] sm:text-3xl"
+    >
+      Lleva el carnaval contigo
+    </h2>
+
+    <p
+      class="mx-auto mb-6 max-w-lg text-sm leading-relaxed text-[#542a2b] dark:text-[#e9d4b0] sm:text-base"
+    >
+      Instala la aplicación oficial de Los Lingotes y disfruta del carnaval
+      estés donde estés.
+    </p>
+
+    <button
+      id="pwa-install-button"
+      type="button"
+      class="pwa-button inline-flex items-center justify-center gap-3 rounded-full bg-[#d6ad67] px-7 py-3 text-xs font-bold uppercase tracking-wider text-[#190509] transition-colors hover:bg-[#f3d69b] sm:text-sm"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <path d="m7 10 5 5 5-5"></path>
+        <path d="M12 15V3"></path>
+      </svg>
+
+      <span>Instalar Los Lingotes</span>
+    </button>
+
+    <p class="mt-4 text-xs text-[#955d31] dark:text-[#c69b55]">
+      Gratis · Sin pasar por una tienda de aplicaciones
+    </p>
+
+    <div
+      id="pwa-instructions"
+      hidden
+      role="status"
+      class="mx-auto mt-6 max-w-lg rounded-xl border border-[#a67544]/30 p-4 text-sm leading-relaxed text-[#542a2b] dark:text-[#e9d4b0]"
+    >
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const section = document.getElementById("instalar-app");
+    const button = document.getElementById("pwa-install-button");
+    const instructions = document.getElementById("pwa-instructions");
+
+    if (!section || !button || !instructions) return;
+
+    let deferredPrompt = null;
+
+    const ua = navigator.userAgent;
+
+    const isIOS =
+      /iPad|iPhone|iPod/i.test(ua) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+    const isInAppBrowser = /FBAN|FBAV|FB_IAB|Instagram/i.test(ua);
+
+    const displayMode = window.matchMedia("(display-mode: standalone)");
+
+    const isStandalone = () =>
+      displayMode.matches || navigator.standalone === true;
+
+    const showSection = () => {
+      if (!isStandalone()) {
+        section.hidden = false;
+      }
+    };
+
+    const hideSection = () => {
+      section.hidden = true;
+      instructions.hidden = true;
+    };
+
+    const showInstructions = (message) => {
+      instructions.textContent = message;
+      instructions.hidden = false;
+    };
+
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+
+      deferredPrompt = event;
+
+      showSection();
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredPrompt = null;
+      hideSection();
+    });
+
+    displayMode.addEventListener("change", () => {
+      if (isStandalone()) {
+        hideSection();
+      } else if (deferredPrompt || isIOS || isInAppBrowser) {
+        showSection();
+      }
+    });
+
+    if (isStandalone()) {
+      hideSection();
+      return;
+    }
+
+    if (isIOS || isInAppBrowser) {
+      showSection();
+    }
+
+    button.addEventListener("click", async () => {
+      if (deferredPrompt) {
+        const promptEvent = deferredPrompt;
+        deferredPrompt = null;
+
+        button.disabled = true;
+
+        try {
+          await promptEvent.prompt();
+
+          const choice = await promptEvent.userChoice;
+
+          if (choice.outcome === "accepted") {
+            hideSection();
+          } else {
+            showInstructions(
+              "Puedes volver a intentar la instalación desde el menú de tu navegador.",
+            );
+          }
+        } catch {
+          showInstructions(
+            "Abre el menú de tu navegador para instalar la aplicación.",
+          );
+        } finally {
+          button.disabled = false;
+        }
+
+        return;
+      }
+
+      if (isInAppBrowser) {
+        showInstructions(
+          "Abre el menú de Facebook o Instagram (⋯) y selecciona Abrir en el navegador. Después podrás instalar Los Lingotes desde Chrome o Safari.",
+        );
+
+        return;
+      }
+
+      if (isIOS) {
+        showInstructions(
+          "Abre esta página en Safari, pulsa el botón Compartir y selecciona Añadir a pantalla de inicio. Después confirma pulsando Añadir.",
+        );
+
+        return;
+      }
+
+      showInstructions(
+        "Abre el menú de tu navegador y busca la opción Instalar aplicación o Añadir a pantalla de inicio.",
+      );
+    });
+  })();
+</script>
+
+<style>
+  .pwa-title {
+    font-family: var(--font-display);
+  }
+
+  .pwa-install {
+    font-family: var(--font-sans);
+  }
+
+  .pwa-install[hidden],
+  #pwa-instructions[hidden] {
+    display: none;
+  }
+
+  .pwa-button {
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(214, 173, 103, 0.15);
+  }
+
+  .pwa-button:disabled {
+    cursor: wait;
+    opacity: 0.6;
+  }
+
+  .pwa-button:focus-visible {
+    outline: 2px solid #a67544;
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pwa-button {
+      transition: none;
+    }
+  }
+</style>

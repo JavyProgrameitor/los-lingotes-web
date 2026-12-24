@@ -7,6 +7,8 @@ import CartelesMoulinRouge from "../components/CartelesMoulinRouge.astro";
 import SectionGaleria from "../components/SectionGaleria.astro";
 import Footer from "../components/Footer.astro";
 import Countdown from "../components/Countdown.astro";
+import PWAHead from "../components/PWAHead.astro";
+import InstallPWA from "../components/InstallPWA.astro";
 
 // URL principal de la web
 const SITE_URL = "https://loslingotes.es";
@@ -84,6 +86,8 @@ const webPageJsonLd = JSON.stringify({
 
     <meta name="theme-color" content="#120609" />
 
+    <PWAHead />
+
     <!-- Open Graph: imagen del Moulin Rouge 2027 -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Comparsa Los Lingotes" />
@@ -153,6 +157,8 @@ const webPageJsonLd = JSON.stringify({
     <Hero />
 
     <Countdown />
+
+    <InstallPWA />
 
     <!-- PRESENTACIÓN CARNAVAL 2027 -->
     <section

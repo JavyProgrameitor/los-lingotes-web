@@ -24,9 +24,11 @@
     "tailwindcss": "^4.1.18"
   },
   "devDependencies": {
+    "@vite-pwa/astro": "^2.0.5",
     "husky": "^9.1.7",
     "lint-staged": "^16.2.7",
     "prettier": "^3.8.1",
-    "prettier-plugin-astro": "^0.14.1"
+    "prettier-plugin-astro": "^0.14.1",
+    "rolldown": "^1.5.1"
   }
 }
