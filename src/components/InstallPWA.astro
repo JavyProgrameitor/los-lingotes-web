@@ -94,7 +94,10 @@ const { dedicated = false } = Astro.props;
       /iPad|iPhone|iPod/i.test(ua) ||
       (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
-    const isInAppBrowser = /FBAN|FBAV|FB_IAB|Instagram/i.test(ua);
+    const isAndroid = /Android/i.test(ua);
+
+    const isInAppBrowser =
+      /FBAN|FBAV|FB_IAB|FB4A|FBIOS|Instagram|Messenger/i.test(ua);
 
     const displayMode = window.matchMedia("(display-mode: standalone)");
 
@@ -189,9 +192,34 @@ const { dedicated = false } = Astro.props;
         return;
       }
 
+      if (isInAppBrowser && isAndroid) {
+        const chromeIntent =
+          `intent://${window.location.host}/instalar/` +
+          "#Intent;" +
+          "scheme=https;" +
+          "package=com.android.chrome;" +
+          "end";
+
+        showInstructions(
+          "Si Chrome no se abre, pulsa los tres puntos (⋯) y selecciona Abrir en el navegador.",
+        );
+
+        window.location.href = chromeIntent;
+
+        return;
+      }
+
+      if (isInAppBrowser && isIOS) {
+        showInstructions(
+          "Abre la página en Safari y pulsa Compartir → Añadir a pantalla de inicio.",
+        );
+
+        return;
+      }
+
       if (isInAppBrowser) {
         showInstructions(
-          "Abre el menú de Facebook o Instagram (⋯) y selecciona Abrir en el navegador. Después podrás instalar Los Lingotes desde Chrome o Safari.",
+          "Abre esta página en tu navegador habitual para instalar Los Lingotes.",
         );
 
         return;
