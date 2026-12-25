@@ -1,0 +1,218 @@
+---
+import "../styles/global.css";
+
+import PWAHead from "../components/PWAHead.astro";
+import InstallPWA from "../components/InstallPWA.astro";
+
+const SITE_URL = "https://loslingotes.es";
+const PAGE_URL = `${SITE_URL}/instalar/`;
+
+const title = "Instala la APP oficial de Los Lingotes";
+const description =
+  "Lleva el Carnaval contigo. Instala gratis la aplicación oficial de la Comparsa Los Lingotes en tu móvil.";
+---
+
+<!doctype html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={PAGE_URL} />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta name="theme-color" content="#120609" />
+
+    <PWAHead />
+
+    <!-- Vista previa para redes sociales -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Comparsa Los Lingotes" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={PAGE_URL} />
+    <meta property="og:image" content={`${SITE_URL}/og.jpg`} />
+    <meta property="og:locale" content="es_ES" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${SITE_URL}/og.jpg`} />
+  </head>
+
+  <body class="install-page min-h-screen text-[#f5e9d7]">
+    <main class="mx-auto max-w-3xl px-4 py-10 sm:py-16">
+      <!-- Presentación -->
+      <header class="text-center">
+        <p class="mb-6 text-xs uppercase tracking-[0.3em] text-[#d6ad67]">
+          ✦ Comparsa Los Lingotes ✦
+        </p>
+
+        <img
+          src="/icons/pwa-512x512.png"
+          alt="Logotipo oficial de Los Lingotes"
+          width="144"
+          height="144"
+          class="mx-auto mb-8 rounded-3xl border border-[#d6ad67]/40 shadow-2xl"
+        />
+
+        <h1
+          class="display-font text-4xl font-bold uppercase tracking-wider text-[#d6ad67] sm:text-6xl"
+        >
+          Moulin Rouge
+        </h1>
+
+        <p class="display-font mt-3 text-xl tracking-[0.4em] text-[#d6ad67]">
+          ── 2027 ──
+        </p>
+
+        <h2 class="display-font mt-8 text-2xl font-bold sm:text-3xl">
+          El carnaval siempre contigo
+        </h2>
+
+        <p
+          class="mx-auto mt-4 max-w-md text-sm leading-relaxed text-[#e9d4b0] sm:text-base"
+        >
+          Tu comparsa, tu historia, tu pasión. Ahora puedes llevar la magia de
+          Los Lingotes directamente en tu móvil.
+        </p>
+      </header>
+
+      <!-- Componente de instalación reutilizado -->
+      <InstallPWA dedicated={true} />
+
+      <!-- Ventajas -->
+      <section
+        aria-label="Ventajas de la aplicación"
+        class="mx-auto grid max-w-xl grid-cols-3 gap-3 text-center"
+      >
+        {
+          [
+            { icon: "🎁", title: "Gratis" },
+            { icon: "🔓", title: "Sin registro" },
+            { icon: "📱", title: "Multidispositivo" },
+          ].map((item) => (
+            <div class="rounded-xl border border-[#d6ad67]/20 bg-[#190509]/60 px-2 py-5">
+              <span class="text-2xl" aria-hidden="true">
+                {item.icon}
+              </span>
+              <p class="mt-2 text-xs text-[#e9d4b0] sm:text-sm">{item.title}</p>
+            </div>
+          ))
+        }
+      </section>
+
+      <!-- Información de instalación -->
+      <section class="mx-auto mt-10 max-w-xl">
+        <h2 class="display-font mb-5 text-center text-lg text-[#d6ad67]">
+          ¿Cómo instalar la aplicación?
+        </h2>
+
+        <div class="space-y-3">
+          <details
+            class="rounded-xl border border-[#d6ad67]/20 bg-[#190509]/60 p-4"
+          >
+            <summary class="cursor-pointer font-semibold text-[#d6ad67]">
+              Android
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-[#e9d4b0]">
+              Abre esta página en Chrome y pulsa el botón Instalar Los Lingotes.
+              Si no aparece la ventana de instalación, abre el menú del
+              navegador y busca Instalar aplicación o Añadir a pantalla de
+              inicio.
+            </p>
+          </details>
+
+          <details
+            class="rounded-xl border border-[#d6ad67]/20 bg-[#190509]/60 p-4"
+          >
+            <summary class="cursor-pointer font-semibold text-[#d6ad67]">
+              iPhone y iPad
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-[#e9d4b0]">
+              Abre esta página en Safari, pulsa Compartir y selecciona Añadir a
+              pantalla de inicio. Después confirma pulsando Añadir.
+            </p>
+          </details>
+
+          <details
+            class="rounded-xl border border-[#d6ad67]/20 bg-[#190509]/60 p-4"
+          >
+            <summary class="cursor-pointer font-semibold text-[#d6ad67]">
+              ¿Vienes desde Facebook o Instagram?
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-[#e9d4b0]">
+              Abre el menú de los tres puntos y busca la opción Abrir en el
+              navegador. Si no está disponible, copia el enlace y ábrelo
+              directamente en Chrome o Safari.
+            </p>
+          </details>
+
+          <details
+            class="rounded-xl border border-[#d6ad67]/20 bg-[#190509]/60 p-4"
+          >
+            <summary class="cursor-pointer font-semibold text-[#d6ad67]">
+              Ordenador
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-[#e9d4b0]">
+              Abre esta página en Chrome o Edge. Pulsa el botón de instalación o
+              utiliza el icono de instalación de la barra de direcciones, si
+              está disponible.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Volver a la web -->
+      <div class="mt-10 text-center">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 text-sm text-[#d6ad67] transition-colors hover:text-[#f3d69b]"
+        >
+          Continuar a la web →
+        </a>
+      </div>
+
+      <!-- Pie de página -->
+      <footer class="mt-12 border-t border-[#d6ad67]/20 pt-6 text-center">
+        <p class="display-font text-sm tracking-widest text-[#d6ad67]">
+          COMPARSA LOS LINGOTES
+        </p>
+
+        <p class="mt-2 text-xs text-[#c69b55]">Talavera la Real · Badajoz</p>
+
+        <p class="mt-3 text-xs italic text-[#e9d4b0]">
+          Una comparsa, una familia, una pasión.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
+
+<style>
+  .install-page {
+    color-scheme: dark;
+    font-family: var(--font-sans);
+    background: radial-gradient(
+      ellipse at top,
+      #722538 0%,
+      #260b14 35%,
+      #120609 75%
+    );
+    background-color: #120609;
+  }
+
+  .display-font {
+    font-family: var(--font-display);
+  }
+
+  summary:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #d6ad67;
+    outline-offset: 4px;
+  }
+</style>

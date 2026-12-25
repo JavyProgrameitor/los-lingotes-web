@@ -43,19 +43,46 @@ const links = [
 
       <!-- NAVEGACIÓN PC -->
       <nav
-        class="hidden items-center gap-7 md:flex"
+        class="hidden items-center gap-5 lg:flex"
         aria-label="Navegación principal"
       >
         {
           links.map((link) => (
             <a
               href={link.href}
-              class="moulin-link text-sm font-medium tracking-wide"
+              class="moulin-link whitespace-nowrap text-sm font-medium tracking-wide"
             >
               {link.name}
             </a>
           ))
         }
+
+        <!-- INSTALAR APP PC -->
+        <a
+          href="/instalar/"
+          data-pwa-install-link
+          class="moulin-install-link"
+          aria-label="Instalar la aplicación de Los Lingotes"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <path d="m7 10 5 5 5-5"></path>
+            <path d="M12 15V3"></path>
+          </svg>
+
+          <span>Instalar APP</span>
+        </a>
       </nav>
 
       <!-- BOTONES -->
@@ -75,7 +102,7 @@ const links = [
         <button
           id="menuBtn"
           type="button"
-          class="moulin-control md:hidden"
+          class="moulin-control lg:hidden"
           aria-label="Abrir menú"
           aria-controls="mobileMenu"
           aria-expanded="false"
@@ -88,7 +115,7 @@ const links = [
     <!-- MENÚ MÓVIL -->
     <div
       id="mobileMenu"
-      class="hidden border-t border-[#a67544]/30 pb-5 pt-3 dark:border-[#c69b55]/20 md:hidden"
+      class="hidden border-t border-[#a67544]/30 pb-5 pt-3 dark:border-[#c69b55]/20 lg:hidden"
     >
       <nav class="flex flex-col gap-1" aria-label="Navegación móvil">
         {
@@ -101,6 +128,33 @@ const links = [
             </a>
           ))
         }
+
+        <!-- INSTALAR APP MÓVIL -->
+        <a
+          href="/instalar/"
+          data-pwa-install-link
+          class="moulin-install-link mx-auto mt-3 min-h-11 w-full max-w-xs"
+          aria-label="Instalar la aplicación de Los Lingotes"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="19"
+            height="19"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <path d="m7 10 5 5 5-5"></path>
+            <path d="M12 15V3"></path>
+          </svg>
+
+          <span>Instalar APP</span>
+        </a>
       </nav>
 
       <div
@@ -184,6 +238,35 @@ const links = [
       document.addEventListener("keydown", (event) => {
         if (event.key === "Escape") closeMenu();
       });
+
+      // Cerrar el menú al pasar a escritorio
+      window
+        .matchMedia("(min-width: 1024px)")
+        .addEventListener("change", (event) => {
+          if (event.matches) closeMenu();
+        });
+    })();
+
+    // VISIBILIDAD DE LOS ENLACES DE INSTALACIÓN
+    (() => {
+      const links = document.querySelectorAll("[data-pwa-install-link]");
+
+      const displayMode = window.matchMedia("(display-mode: standalone)");
+
+      const updateVisibility = () => {
+        const isStandalone =
+          displayMode.matches || navigator.standalone === true;
+
+        links.forEach((link) => {
+          link.hidden = isStandalone;
+        });
+      };
+
+      updateVisibility();
+
+      displayMode.addEventListener("change", updateVisibility);
+
+      window.addEventListener("pageshow", updateVisibility);
     })();
   </script>
 </header>
@@ -245,6 +328,43 @@ const links = [
     transform: scaleX(1);
   }
 
+  /* BOTÓN INSTALAR APP */
+  .moulin-install-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border: 1px solid #d6ad67;
+    border-radius: 9999px;
+    background: #d6ad67;
+    color: #190509;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    box-shadow: 0 3px 15px rgba(214, 173, 103, 0.15);
+    transition:
+      background 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .moulin-install-link:hover {
+    background: #f3d69b;
+    box-shadow: 0 3px 20px rgba(214, 173, 103, 0.3);
+  }
+
+  .moulin-install-link[hidden] {
+    display: none;
+  }
+
+  @media (display-mode: standalone) {
+    .moulin-install-link {
+      display: none;
+    }
+  }
+
   /* BOTONES */
   .moulin-control {
     display: flex;
@@ -295,16 +415,19 @@ const links = [
     background: rgba(214, 173, 103, 0.12);
   }
 
+  /* ACCESIBILIDAD */
   .moulin-control:focus-visible,
   .moulin-link:focus-visible,
-  .moulin-mobile-link:focus-visible {
+  .moulin-mobile-link:focus-visible,
+  .moulin-install-link:focus-visible {
     outline: 2px solid #a67544;
     outline-offset: 3px;
   }
 
   :global(.dark) .moulin-control:focus-visible,
   :global(.dark) .moulin-link:focus-visible,
-  :global(.dark) .moulin-mobile-link:focus-visible {
+  :global(.dark) .moulin-mobile-link:focus-visible,
+  :global(.dark) .moulin-install-link:focus-visible {
     outline-color: #f3d69b;
   }
 
@@ -312,7 +435,8 @@ const links = [
     .moulin-link,
     .moulin-link::after,
     .moulin-control,
-    .moulin-mobile-link {
+    .moulin-mobile-link,
+    .moulin-install-link {
       transition: none;
     }
   }

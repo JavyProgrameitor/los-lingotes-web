@@ -1,10 +1,15 @@
 ---
+interface Props {
+  dedicated?: boolean;
+}
 
+const { dedicated = false } = Astro.props;
 ---
 
 <section
   id="instalar-app"
-  hidden
+  hidden={!dedicated}
+  data-install-mode={dedicated ? "dedicated" : "embedded"}
   class="pwa-install mx-auto my-10 max-w-3xl scroll-mt-24 px-4"
   aria-labelledby="pwa-title"
 >
@@ -79,6 +84,8 @@
 
     if (!section || !button || !instructions) return;
 
+    const dedicated = section.dataset.installMode === "dedicated";
+
     let deferredPrompt = null;
 
     const ua = navigator.userAgent;
@@ -97,10 +104,22 @@
     const showSection = () => {
       if (!isStandalone()) {
         section.hidden = false;
+        button.hidden = false;
       }
     };
 
     const hideSection = () => {
+      if (dedicated) {
+        section.hidden = false;
+        button.hidden = true;
+
+        showInstructions(
+          "¡Ya tienes Los Lingotes! Puedes acceder a la aplicación desde el icono de tu dispositivo.",
+        );
+
+        return;
+      }
+
       section.hidden = true;
       instructions.hidden = true;
     };
@@ -136,7 +155,7 @@
       return;
     }
 
-    if (isIOS || isInAppBrowser) {
+    if (dedicated || isIOS || isInAppBrowser) {
       showSection();
     }
 
@@ -203,7 +222,8 @@
   }
 
   .pwa-install[hidden],
-  #pwa-instructions[hidden] {
+  #pwa-instructions[hidden],
+  .pwa-button[hidden] {
     display: none;
   }
 
