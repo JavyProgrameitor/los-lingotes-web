@@ -6,10 +6,11 @@ import InstallPWA from "../components/InstallPWA.astro";
 
 const SITE_URL = "https://loslingotes.es";
 const PAGE_URL = `${SITE_URL}/instalar/`;
+const OG_IMAGE = `${SITE_URL}/og-instalar.jpg`;
 
-const title = "Instala la APP oficial de Los Lingotes";
+const title = "¡Instala la APP oficial de Los Lingotes!";
 const description =
-  "Lleva el Carnaval contigo. Instala gratis la aplicación oficial de la Comparsa Los Lingotes en tu móvil.";
+  "El carnaval siempre contigo. Descubre Moulin Rouge 2027 e instala gratis nuestra APP oficial en tu móvil u ordenador. Sin registro.";
 ---
 
 <!doctype html>
@@ -35,13 +36,26 @@ const description =
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={PAGE_URL} />
-    <meta property="og:image" content={`${SITE_URL}/og.jpg`} />
+    <meta property="og:image" content={OG_IMAGE} />
+    <meta property="og:image:secure_url" content={OG_IMAGE} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Cartel oficial de lanzamiento de la APP Los Lingotes - Moulin Rouge 2027"
+    />
     <meta property="og:locale" content="es_ES" />
 
+    <!-- Vista previa para X y plataformas compatibles -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={`${SITE_URL}/og.jpg`} />
+    <meta name="twitter:image" content={OG_IMAGE} />
+    <meta
+      name="twitter:image:alt"
+      content="Instala gratis la APP oficial de Los Lingotes"
+    />
   </head>
 
   <body class="install-page min-h-screen text-[#f5e9d7]">
